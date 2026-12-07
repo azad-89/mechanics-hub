@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanics 9709 Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, encouraging classroom companion; precise like a worked solution.
+   IDEA: a physics exercise book on graph paper, where your progress is a free-body diagram.
+   PICTURE: a block on an inclined plane; each syllabus topic is a force that grows and turns red as you master it.
+   COLOUR and TYPE: graph-paper white, blueprint ink, signal-red force arrows, bronze/silver/gold ribbons. Archivo + Source Sans 3.
+   LAYOUT: diagram + scoreboard band, sticky topic row, one section per syllabus topic: notes, worksheets, past-paper chapter. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfcfd,#0e1822);--grid:light-dark(#e3ebf4,#18283a);--ink:light-dark(#14233a,#e8eef6);--mute:light-dark(#5a6b80,#9db0c6);
+--card:light-dark(#ffffff,#132233);--line:light-dark(#d3deea,#263b52);--blue:light-dark(#1f5fbf,#7fb0ff);--red:light-dark(#d92f25,#ff6a5c);
+--bronze:#b26a32;--silver:#8a96a3;--gold:#d4a017}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}h2{font-size:clamp(26px,3.4vw,34px);font-weight:700}h3{font-size:19px;font-weight:700}
+a{color:var(--blue)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lede{color:var(--mute);max-width:60ch;margin:12px 0 20px}
+.fig{position:relative;min-height:340px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font:800 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif}.stat span{color:var(--mute);font-size:14px}
+.ribbons{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rb{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:4px 10px 4px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute)}
+.rb svg{width:18px;height:22px;flex:none}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--grid)}
+html{scroll-padding-top:72px}
+section.topic{border-bottom:1px solid var(--line)}
+.thead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:18px}
+.syl{color:var(--red);font-weight:700;font-family:Archivo,sans-serif}
+.tbar{height:8px;background:var(--grid);border-radius:99px;overflow:hidden;width:min(260px,100%);margin-top:8px}.tbar i{display:block;height:100%;background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card.feature{border-color:var(--blue)}
+.meta{color:var(--mute);font-size:14px}
+.code{font:700 13px Archivo,sans-serif;color:var(--blue);letter-spacing:.02em}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--blue)}.btn:focus-visible,.st:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0e1822)}
+.btn.off{opacity:.55;cursor:default;border-style:dashed}
+.btn.sv{font-size:13px;min-height:40px;padding:6px 10px}
+.st{margin-top:auto;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--grid);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer;text-align:start;padding:8px 12px;display:flex;justify-content:space-between;gap:8px}
+.st[data-s="1"]{background:color-mix(in srgb,var(--bronze) 22%,var(--card))}.st[data-s="2"]{background:color-mix(in srgb,var(--silver) 30%,var(--card))}.st[data-s="3"]{background:color-mix(in srgb,var(--gold) 34%,var(--card))}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.filter{min-height:44px;font-size:16px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(320px,100%)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:16px}
+.steps ol{margin:8px 0 0;padding-left:20px}
+#ov{position:fixed;inset:0;z-index:20;background:rgba(10,18,28,.55);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:max(3vh,12px) 12px}
+.panel{background:var(--bg);color:var(--ink);border-radius:16px;max-width:760px;width:100%;padding:clamp(16px,3vw,28px);border:1px solid var(--line)}
+.ph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.step{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:var(--card)}
+.step h3{display:flex;gap:10px;align-items:baseline}.step h3 i{font-style:normal;color:var(--red);font-family:Archivo,sans-serif}
+.step.lock{opacity:.6}.lockmsg{color:var(--mute);font-size:14px;margin:6px 0 0}
+.clock{font:800 clamp(28px,5vw,40px)/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;margin:8px 0}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px;margin-top:10px}
+.q{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.q b{width:3em;flex:none;font-family:Archivo,sans-serif}
+.qb{flex:1;min-height:40px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13px "Source Sans 3",sans-serif;cursor:pointer;padding:4px}
+.qb[aria-pressed=true][data-v="1"]{background:#2e8b57;border-color:#2e8b57;color:#fff}.qb[aria-pressed=true][data-v="2"]{background:var(--gold);border-color:var(--gold);color:#1a1200}.qb[aria-pressed=true][data-v="3"]{background:var(--red);border-color:var(--red);color:#fff}
+.sum{margin-top:12px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}}
+@media(max-width:600px){.score{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:10px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>AS Mechanics study hub</h1>
+    <p class="lede">Cambridge 9709 Paper 4, organised by the syllabus. Lecture notes, topical worksheets with mark schemes, and every 2015–2022 past paper question, in one place. Mark each worksheet as you go to earn XP and ribbons.</p>
+    <div class="score">
+      <div class="stat"><b id="xp">0</b><span>XP earned</span></div>
+      <div class="stat"><b id="done">0</b><span>items mastered</span></div>
+      <div class="stat"><b id="rank">Novice</b><span>rank</span></div>
+    </div>
+    <div class="ribbons" id="ribbons"></div>
+  </div>
+  <div class="fig" id="fig" role="img" aria-label="Free-body diagram: each syllabus topic is a force that grows as you master it"><svg id="fbd"></svg></div>
+</div></header>
+
+<nav aria-label="Topics"><div class="wrap" id="nav"></div></nav>
+<main id="topics"></main>
+
+<section class="band" id="review"><div class="wrap">
+  <h2>My review list</h2>
+  <p class="lede">Questions you marked "Review" in self-study. Redo each one without looking, then mark it again.</p>
+  <div class="chips" id="rv"></div>
+</div></section>
+<div id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="pt"><div class="panel" id="panel"></div></div>
+<section class="band" id="offline"><div class="wrap">
+  <h2>Studying offline</h2>
+  <p class="lede">Everything here is plain PDF, so it works without internet once it is on your device.</p>
+  <div class="steps">
+    <div class="card"><h3>One file at a time</h3><p class="meta">Open any PDF and use your browser's download button, or press <b>Save</b> beside it when it shows. Saved PDFs open in any PDF app with no connection.</p></div>
+    <div class="card"><h3>The whole hub</h3><p class="meta">Your teacher shares the full hub as a folder in Google Classroom. Download it, unzip, and open <b>index.html</b>. This same page then runs from your own device, with every link working offline.</p></div>
+    <div class="card"><h3>Your progress</h3><p class="meta">XP and ribbons are kept in this browser on this device only. They are not sent anywhere and do not move between phone and laptop.</p></div>
+  </div>
+  <p class="note">Worksheets F01–W02 use questions from 2004–2019 papers (older M1 syllabus). The past paper chapters cover May/June 2015 to Oct/Nov 2022 and follow the current syllabus order. <button class="btn sv" id="reset" type="button">Reset my progress</button></p>
+</div></section>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const NOTES={forces:['files/notes/forces-notes.pdf','Forces notes','77 pages, handwritten'],kinematics:['files/notes/kinematics-notes.pdf','Kinematics notes','27 pages, handwritten'],momentum:['files/notes/momentum-notes.pdf','Momentum notes','8 pages, handwritten'],energy:['files/notes/work-energy-power-notes.pdf','Work, energy and power notes','16 pages, handwritten']};
+const W=(c,t,q,y1,y2,ms=true)=>({c,t,q,y:y1===y2?String(y1):y1+'–'+y2,ms});
+const TOPICS=[
+ {id:'forces',n:'4.1',t:'Forces and equilibrium',notes:'forces',ch:1,bq:64,
+  ws:[W('F01','Equilibrium with simple forces',27,2006,2019),W('F02','Equilibrium with string in vertical axis',9,2011,2019),W('F03','Equilibrium with inclined planes',7,2004,2019),W('F04','Equilibrium with block on horizontal surface',2,2007,2011),W('F05','Equilibrium with pulley in vertical',5,2005,2017),W('F06','Equilibrium with pulley and inclined plane',1,2019,2019),W('F08','Equilibrium with ring and horizontal rod',5,2009,2019),W('F09','Equilibrium with ring and vertical rod',2,2007,2012),W('F10','Limiting equilibrium with pulley and inclined plane',5,2008,2018),W('F11','Limiting equilibrium with pulley and horizontal table',3,2005,2010),W('F12','Limiting equilibrium with ring and horizontal rod',8,2004,2015),W('F13','Limiting equilibrium with ring and vertical rod',6,2006,2019),W('F14','Inequalities for rest and motion',5,2011,2016),W('F15','Limiting equilibrium with horizontal table',9,2005,2016),W('F17','Limiting equilibrium with inclined plane',17,2009,2019)],
+  extra:'F07 (pulley and horizontal table) has no past paper questions yet, so it has no worksheet.'},
+ {id:'kinematics',n:'4.2',t:'Kinematics of motion in a straight line',notes:'kinematics',ch:2,bq:97,
+  ws:[W('K01','Equations of motion (vertical)',21,2004,2019),W('K02','Equations of motion (mixed)',58,2004,2019),W('K03','Variable acceleration (single journey)',47,2004,2019),W('K04','Variable acceleration (split journey)',20,2005,2018),W('K05','Graphs (basic)',18,2004,2019),W('K06','Graphs (advanced)',22,2007,2019),W('K08','Two boxes',2,2004,2010)]},
+ {id:'momentum',n:'4.3',t:'Momentum',notes:'momentum',ch:3,bq:9,ws:[],
+  extra:'Momentum was not on the old M1 syllabus, so there is no topical worksheet. Practise from the past paper chapter.'},
+ {id:'newton',n:'4.4',t:"Newton's laws of motion",notes:'forces',noteHint:'Covered in the Forces notes',ch:4,bq:62,
+  ws:[W('F18','Resultant force (basic)',15,2004,2019),W('F19','Resultant force (advanced)',12,2006,2017),W('P01','Connected particles: pulleys in motion (vertical)',25,2005,2019,false),W('P02','Connected particles: pulleys in motion (inclined plane)',18,2007,2018),W('P03','Connected particles: pulleys in motion (horizontal table)',14,2004,2016)]},
+ {id:'energy',n:'4.5',t:'Energy, work and power',notes:'energy',ch:5,bq:105,
+  ws:[W('W01','Work, energy and power (type 1)',60,2004,2019),W('W02','Work, energy and power (type 2)',97,2004,2019)]}
+];
+const BOOK={1:'1-forces',2:'2-kinematics',3:'3-momentum',4:'4-newtons-laws',5:'5-energy'};
+/* Handwritten solutions: add a code here once files/handwritten/CODE.pdf is uploaded */
+const HW=[];
+const LV=['Not started','Attempted','Checked with mark scheme','Mastered'],XP=[0,10,25,50];
+let S={};try{S=JSON.parse(localStorage.getItem('hub9709')||'{}')}catch(e){S={}}
+const save=()=>{try{localStorage.setItem('hub9709',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+const items=tp=>[...tp.ws.map(w=>w.c),'book'+tp.ch];
+const link=(href,label,cls='btn')=>`<a class="${cls}" href="${href}" target="_blank" rel="noopener">${label}</a><button class="btn sv" type="button" data-save="${href}" hidden>Save</button>`;
+const stBtn=k=>{const s=S[k]||0;return `<button class="st" type="button" data-k="${k}" data-s="${s}" aria-label="Progress: ${LV[s]}. Press to change."><span>${LV[s]}</span><span>${s?'+'+XP[s]+' XP':'Tap to log'}</span></button>`};
+document.getElementById('nav').innerHTML=TOPICS.map(t=>`<a href="#${t.id}">${t.n} ${esc(t.t.split(' ').slice(0,2).join(' ').replace(/ (and|of)$/,''))}</a>`).join('')+'<a href="#review">Review list</a><a href="#offline">Offline use</a>';
+document.getElementById('topics').innerHTML=TOPICS.map(tp=>{
+ const N=NOTES[tp.notes];
+ const notes=`<div class="card feature"><span class="code">Lecture notes</span><h3>${esc(N[1])}</h3><p class="meta">${esc(tp.noteHint||N[2])}</p><div class="links">${link(N[0],'Open notes','btn pri')}</div></div>`;
+ const ws=tp.ws.map(w=>{const hw=HW.includes(w.c);return `<div class="card" data-f="${esc((w.c+' '+w.t).toLowerCase())}"><span class="code">${w.c} · ${w.q} question${w.q>1?'s':''} · ${w.y}</span><h3>${esc(w.t)}</h3><div class="links">${link('files/worksheets/'+w.c+'-qp.pdf','Questions','btn pri')}${w.ms?link('files/worksheets/'+w.c+'-ms.pdf','Mark scheme'):'<span class="btn off" title="Use the past paper chapter answers">No mark scheme yet</span>'}</div><button class="btn" type="button" data-study="${w.c}">Self-study: attempt, mark, then ${hw?'handwritten solution':'solutions'}</button>${stBtn(w.c)}</div>`}).join('');
+ const b=BOOK[tp.ch];
+ const book=`<div class="card feature"><span class="code">Past papers 2015–2022 · ${tp.bq} questions</span><h3>Chapter ${tp.ch}: ${esc(tp.t)}</h3><p class="meta">Version B puts each answer right after its question. Version A is questions only, for timed practice, with answers at the back.</p><div class="links">${link('files/books/TB-'+b+'.pdf','Questions with answers','btn pri')}${link('files/books/TA-'+b+'.pdf','Questions only')}${link('files/books/TA-answers.pdf','Answers (all chapters)')}</div>${stBtn('book'+tp.ch)}</div>`;
+ return `<section class="band topic" id="${tp.id}"><div class="wrap"><div class="thead"><div><span class="syl">Syllabus ${tp.n}</span><h2>${esc(tp.t)}</h2><div class="tbar"><i data-bar="${tp.id}"></i></div></div><div id="rb-${tp.id}"></div></div>
+ <div class="grid">${notes}${book}</div>
+ ${tp.ws.length?`<div class="thead" style="margin:26px 0 12px"><h3>Topical worksheets</h3>${tp.ws.length>4?`<input class="filter" type="search" placeholder="Filter, e.g. pulley or F12" aria-label="Filter ${esc(tp.t)} worksheets" data-filter="${tp.id}">`:''}</div><div class="grid" id="ws-${tp.id}">${ws}</div>`:''}
+ ${tp.extra?`<p class="note">${esc(tp.extra)}</p>`:''}</div></section>`}).join('');
+const ribbon=(lvl,label)=>{const col=['var(--line)','var(--bronze)','var(--silver)','var(--gold)'][lvl];return `<span class="rb"><svg viewBox="0 0 18 22" aria-hidden="true"><path d="M4 11 L2 21 L6 18 L9 21 L9 11Z M14 11 L16 21 L12 18 L9 21 L9 11Z" fill="${col}" opacity=".8"/><circle cx="9" cy="7" r="6" fill="${col}"/></svg>${label}</span>`};
+const prog=tp=>{const k=items(tp);return{p:k.reduce((a,x)=>a+(S[x]||0),0)/(k.length*3),min:Math.min(...k.map(x=>S[x]||0))}};
+const fig=document.getElementById('fig'),svg=document.getElementById('fbd');
+const draw=()=>{const Wd=fig.clientWidth,H=fig.clientHeight;if(!Wd)return;
+ const pr=Object.fromEntries(TOPICS.map(t=>[t.id,prog(t).p]));
+ const x0=Wd*.06,x1=Wd*.80,yb=H*.86,yt=H*.30,th=Math.atan2(yb-yt,x1-x0),c=Math.cos(th),s=Math.sin(th);
+ const mx=x0+(x1-x0)*.5,my=yb-(yb-yt)*.5,bs=Math.min(Wd,H)*.15,cx=mx-s*bs/2,cy=my-c*bs/2;
+ const L=Math.min(Wd,H)*.15,arr=(id,dx,dy,lab,anc,dash)=>{const p=pr[id],sx=cx+dx*bs*.62,sy=cy+dy*bs*.62,len=L*(.8+p*1.2),ex=sx+dx*len,ey=sy+dy*len,op=(.35+.65*p).toFixed(2);
+  return `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="var(--red)" stroke-opacity="${p>=1?1:op}" stroke-width="3.5" ${dash?'stroke-dasharray="7 5"':''} marker-end="url(#ah)"/><text x="${ex+dx*12}" y="${ey+dy*12+5}" text-anchor="${anc}" font-size="14" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="5" font-family="Archivo,sans-serif">${lab} ${Math.round(p*100)}%</text>`};
+ const hp=pr.energy,hx=x1+Wd*.06;
+ svg.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>
+ <path d="M${x0} ${yb}L${x1} ${yb}L${x1} ${yt}Z" fill="var(--grid)" stroke="var(--ink)" stroke-width="2"/>
+ <line x1="${x0-10}" y1="${yb}" x2="${x1+Wd*.12}" y2="${yb}" stroke="var(--ink)" stroke-width="2"/>
+ <path d="M${x0+40} ${yb}A40 40 0 0 0 ${x0+40*c} ${yb-40*s}" fill="none" stroke="var(--mute)"/><text x="${x0+48}" y="${yb-8}" font-size="14" fill="var(--mute)">θ</text>
+ <rect x="${-bs/2}" y="${-bs/2}" width="${bs}" height="${bs}" rx="4" fill="var(--blue)" transform="translate(${cx} ${cy}) rotate(${-th*180/Math.PI})"/>
+ <g><line stroke-opacity="${(.35+.65*hp).toFixed(2)}" x1="${hx}" y1="${yb}" x2="${hx}" y2="${yb-(yb-yt)*(.35+.65*hp)}" stroke="var(--red)" stroke-width="3.5" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="${hx-8}" y="${yt-14}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)" font-family="Archivo,sans-serif">4.5 Energy ${Math.round(hp*100)}%</text></g>
+ ${arr('forces',-s,-c,'4.1 Forces','end')}${arr('newton',0,1,'4.4 Newton','start')}${arr('kinematics',c,-s,'4.2 Kinematics','start')}${arr('momentum',-c,s,'4.3 Momentum','end',1)}`};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const refresh=()=>{let xp=0,m=0,tot=0;for(const tp of TOPICS)for(const k of items(tp)){const s=S[k]||0;xp+=XP[s];tot++;if(s===3)m++}
+ for(const c in (S.q||{}))for(const v of S.q[c])xp+=v===1?5:v===2?2:0;
+ document.getElementById('xp').textContent=xp;document.getElementById('done').textContent=m+'/'+tot;
+ const ranks=[[0,'Novice'],[100,'Apprentice'],[400,'Practitioner'],[900,'Expert'],[1500,'Grandmaster']];document.getElementById('rank').textContent=ranks.filter(r=>xp>=r[0]).pop()[1];
+ const names=['No ribbon yet','Bronze','Silver','Gold'];
+ document.getElementById('ribbons').innerHTML=TOPICS.map(tp=>ribbon(prog(tp).min,tp.n+' '+names[prog(tp).min].replace('No ribbon yet','—'))).join('');
+ for(const tp of TOPICS){const g=prog(tp);document.querySelector(`[data-bar="${tp.id}"]`).style.width=(g.p*100)+'%';
+  document.getElementById('rb-'+tp.id).innerHTML=ribbon(g.min,g.min?names[g.min]+' ribbon':'Bronze: attempt everything. Silver: check all. Gold: master all.')}
+ renderRv();draw()};
+document.addEventListener('click',async e=>{
+ const sd=e.target.closest('[data-study]');if(sd){openP(sd.dataset.study);return}
+ const st=e.target.closest('.st');if(st){const k=st.dataset.k,n=((S[k]||0)+1)%4;S[k]=n;save();st.outerHTML=stBtn(k);const before=document.getElementById('rank').textContent;refresh();
+  toast(n?`${LV[n]}: +${XP[n]} XP`:'Reset to not started');const after=document.getElementById('rank').textContent;if(after!==before&&n)toast('New rank: '+after);return}
+ const sv=e.target.closest('[data-save]');if(sv&&dl){const href=sv.dataset.save;sv.disabled=true;sv.textContent='Preparing…';
+  try{const r=await fetch(href);if(!r.ok)throw 0;const blob=await r.blob();await dl.save({filename:href.split('/').pop(),data:blob});toast('Saved for offline use')}
+  catch(err){if(!err||err.code!=='declined')toast('Could not save. Open the PDF and use its download button.')}
+  sv.disabled=false;sv.textContent='Save';return}
+ if(e.target.id==='reset'){if(e.target.dataset.sure){S={};save();document.querySelectorAll('.st').forEach(b=>b.outerHTML=stBtn(b.dataset.k));refresh();e.target.textContent='Reset my progress';delete e.target.dataset.sure;toast('Progress cleared')}else{e.target.dataset.sure=1;e.target.textContent='Press again to confirm'}}
+});
+document.addEventListener('input',e=>{const f=e.target.dataset.filter;if(!f)return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#ws-'+f+' .card').forEach(c=>c.hidden=q&&!c.dataset.f.includes(q))});
+const WS={};for(const tp of TOPICS)for(const w of tp.ws)WS[w.c]=w;
+const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+let cur=null,clk={run:false,t:0,id:0},lastFocus=null;
+const renderRv=()=>{const out=[];for(const c in (S.q||{}))S.q[c].forEach((v,i)=>{if(v===3)out.push(`<button class="btn" type="button" data-study="${c}">${c} · Q${i+1}</button>`)});
+ document.getElementById('rv').innerHTML=out.join('')||'<p class="meta">Nothing to review yet. Open Self-study on any worksheet to start.</p>'};
+const panel=()=>{const w=WS[cur],qs=(S.q&&S.q[cur])||[],st=(S.st&&S.st[cur])||0,hw=HW.includes(cur),marked=qs.filter(Boolean).length;
+ const cnt=v=>qs.filter(x=>x===v).length;
+ const grid=Array.from({length:w.q},(_,i)=>`<div class="q"><b>Q${i+1}</b>${['Got it','Partly','Review'].map((l,j)=>`<button class="qb" type="button" data-q="${i}" data-v="${j+1}" aria-pressed="${qs[i]===j+1}">${l}</button>`).join('')}</div>`).join('');
+ document.getElementById('panel').innerHTML=`<div class="ph"><div><span class="code">${w.c} · ${w.q} question${w.q>1?'s':''}</span><h2 id="pt">${esc(w.t)}</h2></div><button class="btn" type="button" data-close>Close</button></div>
+ <div class="step"><h3><i>1</i>Attempt on paper first</h3><p class="meta">Open the questions, start the clock, and work without looking at any solution. Exam pace is about 1.5 minutes per mark.</p>
+  <div class="links">${link('files/worksheets/'+cur+'-qp.pdf','Open questions','btn pri')}</div>
+  <div class="clock" id="clock">${fmt(clk.t)}</div><div class="links"><button class="btn" type="button" data-clk="go">${clk.run?'Pause':'Start clock'}</button><button class="btn" type="button" data-clk="reset">Reset</button><button class="btn pri" type="button" data-clk="done">I've finished my attempt</button></div>
+  ${S.t&&S.t[cur]?`<p class="lockmsg">Last attempt took ${fmt(S.t[cur])}.</p>`:''}</div>
+ <div class="step ${st<1?'lock':''}"><h3><i>2</i>Mark yourself</h3>${st<1?'<p class="lockmsg">Finish your attempt to unlock the mark scheme.</p>':`<p class="meta">Compare each answer with the mark scheme, then mark every question honestly.</p><div class="links">${w.ms?link('files/worksheets/'+cur+'-ms.pdf','Open mark scheme','btn pri'):'<span class="btn off">No mark scheme yet</span>'}</div><div class="qs">${grid}</div>
+  <p class="sum">${cnt(1)} got it · ${cnt(2)} partly · ${cnt(3)} to review · ${marked}/${w.q} marked · +${cnt(1)*5+cnt(2)*2} XP</p>`}</div>
+ <div class="step ${st<1||!marked?'lock':''}"><h3><i>3</i>Study the worked solution</h3>${st<1||!marked?'<p class="lockmsg">Mark at least one question to unlock the worked solution.</p>':`<p class="meta">Read the full working for every question you marked Partly or Review. Close it, redo the question from memory, then mark it again.</p><div class="links">${hw?link('files/handwritten/'+cur+'.pdf','Handwritten solutions','btn pri'):'<span class="btn off">Handwritten solutions coming soon</span>'}</div>`}</div>`;
+ if(dl)document.querySelectorAll('#panel [data-save]').forEach(b=>b.hidden=false)};
+const openP=c=>{cur=c;clk={run:false,t:0,id:0};lastFocus=document.activeElement;panel();const o=document.getElementById('ov');o.hidden=false;document.body.style.overflow='hidden';o.querySelector('[data-close]').focus()};
+const closeP=()=>{clearInterval(clk.id);clk.run=false;document.getElementById('ov').hidden=true;document.body.style.overflow='';cur=null;if(lastFocus)lastFocus.focus()};
+document.getElementById('ov').addEventListener('click',e=>{
+ if(e.target.id==='ov'||e.target.closest('[data-close]'))return closeP();
+ const k=e.target.closest('[data-clk]');if(k){const a=k.dataset.clk;
+  if(a==='go'){if(clk.run){clearInterval(clk.id);clk.run=false}else{clk.run=true;clk.id=setInterval(()=>{clk.t++;const el=document.getElementById('clock');if(el)el.textContent=fmt(clk.t)},1000)}}
+  if(a==='reset'){clearInterval(clk.id);clk={run:false,t:0,id:0}}
+  if(a==='done'){clearInterval(clk.id);clk.run=false;S.st=S.st||{};S.st[cur]=1;if(clk.t){S.t=S.t||{};S.t[cur]=clk.t}if(!S[cur]){S[cur]=1;document.querySelector(`.st[data-k="${cur}"]`).outerHTML=stBtn(cur)}save();refresh();toast('Attempt logged. Mark scheme unlocked.')}
+  panel();return}
+ const q=e.target.closest('.qb');if(q){const w=WS[cur];S.q=S.q||{};const a=S.q[cur]=S.q[cur]||Array(w.q).fill(0);const v=+q.dataset.v;a[+q.dataset.q]=a[+q.dataset.q]===v?0:v;
+  if(a.every(Boolean)){const want=a.every(x=>x===1)?3:2;if((S[cur]||0)<want){S[cur]=want;document.querySelector(`.st[data-k="${cur}"]`).outerHTML=stBtn(cur);toast(want===3?'Every question correct: worksheet mastered!':'All marked: worksheet checked')}}
+  save();refresh();panel();const nb=document.querySelector(`#panel .qb[data-q="${q.dataset.q}"][data-v="${v}"]`);if(nb)nb.focus()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeP()});
+let dl=null;
+refresh();
+if(window.claude&&claude.use)claude.use('downloads').then(d=>{dl=d;if(d)document.querySelectorAll('[data-save]').forEach(b=>b.hidden=false)}).catch(()=>{});
+}
+</script>
+</body>
+</html>
