@@ -137,7 +137,7 @@ const TOPICS=[
 ];
 const BOOK={1:'1-forces',2:'2-kinematics',3:'3-momentum',4:'4-newtons-laws',5:'5-energy'};
 /* Handwritten solutions: add a code here once files/handwritten/CODE.pdf is uploaded */
-const HW=[];
+const HW=['F02'];
 const LV=['Not started','Attempted','Checked with mark scheme','Mastered'],XP=[0,10,25,50];
 let S={};try{S=JSON.parse(localStorage.getItem('hub9709')||'{}')}catch(e){S={}}
 const save=()=>{try{localStorage.setItem('hub9709',JSON.stringify(S))}catch(e){}};
@@ -210,7 +210,7 @@ const panel=()=>{const w=WS[cur],qs=(S.q&&S.q[cur])||[],st=(S.st&&S.st[cur])||0,
   ${S.t&&S.t[cur]?`<p class="lockmsg">Last attempt took ${fmt(S.t[cur])}.</p>`:''}</div>
  <div class="step ${st<1?'lock':''}"><h3><i>2</i>Mark yourself</h3>${st<1?'<p class="lockmsg">Finish your attempt to unlock the mark scheme.</p>':`<p class="meta">Compare each answer with the mark scheme, then mark every question honestly.</p><div class="links">${w.ms?link('files/worksheets/'+cur+'-ms.pdf','Open mark scheme','btn pri'):'<span class="btn off">No mark scheme yet</span>'}</div><div class="qs">${grid}</div>
   <p class="sum">${cnt(1)} got it · ${cnt(2)} partly · ${cnt(3)} to review · ${marked}/${w.q} marked · +${cnt(1)*5+cnt(2)*2} XP</p>`}</div>
- <div class="step ${st<1||!marked?'lock':''}"><h3><i>3</i>Study the worked solution</h3>${st<1||!marked?'<p class="lockmsg">Mark at least one question to unlock the worked solution.</p>':`<p class="meta">Read the full working for every question you marked Partly or Review. Close it, redo the question from memory, then mark it again.</p><div class="links">${hw?link('files/handwritten/'+cur+'.pdf','Handwritten solutions','btn pri'):'<span class="btn off">Handwritten solutions coming soon</span>'}</div>`}</div>`;
+ <div class="step ${st<1||!marked?'lock':''}"><h3><i>3</i>Study the worked solution</h3>${st<1||!marked?'<p class="lockmsg">Mark at least one question to unlock the worked solution.</p>':`<p class="meta">Read the full working for every question you marked Partly or Review. Close it, redo the question from memory, then mark it again.</p><div class="links">${hw?link('files/handwritten/'+cur+'.pdf','Step-by-step solutions','btn pri'):'<span class="btn off">Step-by-step solutions coming soon</span>'}</div>`}</div>`;
  if(dl)document.querySelectorAll('#panel [data-save]').forEach(b=>b.hidden=false)};
 const openP=c=>{cur=c;clk={run:false,t:0,id:0};lastFocus=document.activeElement;panel();const o=document.getElementById('ov');o.hidden=false;document.body.style.overflow='hidden';o.querySelector('[data-close]').focus()};
 const closeP=()=>{clearInterval(clk.id);clk.run=false;document.getElementById('ov').hidden=true;document.body.style.overflow='';cur=null;if(lastFocus)lastFocus.focus()};
