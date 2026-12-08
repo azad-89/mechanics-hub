@@ -53,6 +53,14 @@ section.topic{border-bottom:1px solid var(--line)}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{border-color:var(--blue)}.btn:focus-visible,.st:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0e1822)}
+.btn.ss{width:100%;justify-content:center;min-height:48px;font-size:16px;background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 3px 0 light-dark(#9e1f18,#b8392e)}
+.btn.ss:hover{filter:brightness(1.08);border-color:var(--red)}.btn.ss:active{transform:translateY(2px);box-shadow:none}
+.sshint{margin:-2px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.howto{background:var(--card);border:2px solid var(--red);border-radius:14px;padding:18px 20px}
+.howto h2{font-size:clamp(22px,3vw,28px)}.howto ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 6px;padding:0;list-style:none;counter-reset:h}
+.howto li{counter-increment:h;border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 48px;position:relative}
+.howto li::before{content:counter(h);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:700 15px Archivo,sans-serif;display:grid;place-items:center}
+.howto li b{display:block}.howto p{margin:6px 0 0;color:var(--mute)}
 .btn.off{opacity:.55;cursor:default;border-style:dashed}
 .btn.sv{font-size:13px;min-height:40px;padding:6px 10px}
 .st{margin-top:auto;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--grid);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer;text-align:start;padding:8px 12px;display:flex;justify-content:space-between;gap:8px}
@@ -98,6 +106,16 @@ section.topic{border-bottom:1px solid var(--line)}
 </div></header>
 
 <nav aria-label="Topics"><div class="wrap" id="nav"></div></nav>
+<section class="band" id="how" style="padding-bottom:0"><div class="wrap howto">
+  <h2>How to get the step-by-step solutions</h2>
+  <ol>
+    <li><b>Press the red Self-study button</b>It is on every worksheet card, under the topic you are studying.</li>
+    <li><b>Attempt the questions on paper</b>Open the questions, start the clock, then press "I've finished my attempt".</li>
+    <li><b>Mark yourself</b>Open the mark scheme and mark each question Got it, Partly or Review.</li>
+    <li><b>Open the solutions</b>The "Step-by-step solutions" button unlocks. Redo every Partly or Review question from memory.</li>
+  </ol>
+  <p>Your attempts, marks and XP are saved in this browser only.</p>
+</div></section>
 <main id="topics"></main>
 
 <section class="band" id="review"><div class="wrap">
@@ -150,7 +168,7 @@ document.getElementById('nav').innerHTML=TOPICS.map(t=>`<a href="#${t.id}">${t.n
 document.getElementById('topics').innerHTML=TOPICS.map(tp=>{
  const N=NOTES[tp.notes];
  const notes=`<div class="card feature"><span class="code">Lecture notes</span><h3>${esc(N[1])}</h3><p class="meta">${esc(tp.noteHint||N[2])}</p><div class="links">${link(N[0],'Open notes','btn pri')}</div></div>`;
- const ws=tp.ws.map(w=>{const hw=HW.includes(w.c);return `<div class="card" data-f="${esc((w.c+' '+w.t).toLowerCase())}"><span class="code">${w.c} · ${w.q} question${w.q>1?'s':''} · ${w.y}</span><h3>${esc(w.t)}</h3><div class="links">${link('files/worksheets/'+w.c+'-qp.pdf','Questions','btn pri')}${w.ms?link('files/worksheets/'+w.c+'-ms.pdf','Mark scheme'):'<span class="btn off" title="Use the past paper chapter answers">No mark scheme yet</span>'}</div><button class="btn" type="button" data-study="${w.c}">Self-study: attempt, mark, then ${hw?'handwritten solution':'solutions'}</button>${stBtn(w.c)}</div>`}).join('');
+ const ws=tp.ws.map(w=>{const hw=HW.includes(w.c);return `<div class="card" data-f="${esc((w.c+' '+w.t).toLowerCase())}"><span class="code">${w.c} · ${w.q} question${w.q>1?'s':''} · ${w.y}</span><h3>${esc(w.t)}</h3><div class="links">${link('files/worksheets/'+w.c+'-qp.pdf','Questions','btn pri')}${w.ms?link('files/worksheets/'+w.c+'-ms.pdf','Mark scheme'):'<span class="btn off" title="Use the past paper chapter answers">No mark scheme yet</span>'}</div><button class="btn ss" type="button" data-study="${w.c}">✎ Self-study &amp; step-by-step solutions</button><p class="sshint">Attempt → mark → unlock ${hw?'the worked solutions':'the solutions'}</p>${stBtn(w.c)}</div>`}).join('');
  const b=BOOK[tp.ch];
  const book=`<div class="card feature"><span class="code">Past papers 2015–2022 · ${tp.bq} questions</span><h3>Chapter ${tp.ch}: ${esc(tp.t)}</h3><p class="meta">Version B puts each answer right after its question. Version A is questions only, for timed practice, with answers at the back.</p><div class="links">${link('files/books/TB-'+b+'.pdf','Questions with answers','btn pri')}${link('files/books/TA-'+b+'.pdf','Questions only')}${link('files/books/TA-answers.pdf','Answers (all chapters)')}</div>${stBtn('book'+tp.ch)}</div>`;
  return `<section class="band topic" id="${tp.id}"><div class="wrap"><div class="thead"><div><span class="syl">Syllabus ${tp.n}</span><h2>${esc(tp.t)}</h2><div class="tbar"><i data-bar="${tp.id}"></i></div></div><div id="rb-${tp.id}"></div></div>
