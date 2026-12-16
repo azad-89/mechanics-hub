@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mechanics 9709 Study Hub</title>
+<meta name="claude:search" content="A study hub for Cambridge AS Mathematics 9709 Paper 4 Mechanics with lecture notes, topical worksheets, past paper chapters, mock exams and step-by-step worked solutions. Students open PDFs, log progress, earn XP and mastery ribbons. Light graph-paper style with red and blue accents, like a revision portal.">
+<link rel="artifact-thumbnail" href="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -118,6 +120,11 @@ section.topic{border-bottom:1px solid var(--line)}
   <p>Your attempts, marks and XP are saved in this browser only.</p>
 </div></section>
 <main id="topics"></main>
+<section class="band" id="mocks"><div class="wrap">
+  <div class="thead"><div><span class="syl">School mock exams · full Paper 4</span><h2>Mock exams</h2></div></div>
+  <p class="lede">Sit the paper in one go (1 hour 15 minutes, 50 marks), mark it with the mark scheme, then read the worked solutions. Every step shows the mark it earns in the red margin, and each question ends with the examiner remarks: the common errors and good practice.</p>
+  <div class="grid" id="mk"></div>
+</div></section>
 
 <section class="band" id="review"><div class="wrap">
   <h2>My review list</h2>
@@ -160,6 +167,11 @@ const BOOK={1:'1-forces',2:'2-kinematics',3:'3-momentum',4:'4-newtons-laws',5:'5
 const HW=['F01','F02','F03','F04','F05','F06','F08','F09','F10','F11','F12','F13','F14','F15','F17','F18','F19','P01','P02','P03','K01','K02','K03','K04','K05','K06','K08','W01','W02'];
 /* Book chapters with step-by-step solutions (files/handwritten/B<ch>.pdf) */
 const BK=[1,2,3,4,5];
+const EXAMS=[
+ {k:'exam1.2',c:'Exam 1.2',p:'9709/42 · December 2026',t:'Forces, kinematics, pulleys and momentum',qp:'files/exams/Exam-1.2-qp.pdf',sol:'files/handwritten/Exam-1.2-solutions.pdf',ms:'files/handwritten/Exam-1.2-mark-scheme-and-examiner-remarks.pdf',
+  d:'Worked solutions with the mark scheme in the margin, a mark scheme box and examiner remarks after every question, then the full mark scheme table.'},
+ {k:'exam1.1',c:'Exam 1.1',p:'9709/41 · October 2026',t:'Forces, equilibrium and friction',qp:'files/exams/Exam-1.1-qp.pdf',sol:'files/handwritten/Exam-1.1-solutions.pdf',
+  d:'Worked solutions for every question. No mark scheme for this paper yet.'}];
 const LV=['Not started','Attempted','Checked with mark scheme','Mastered'],XP=[0,10,25,50];
 let S={};try{S=JSON.parse(localStorage.getItem('hub9709')||'{}')}catch(e){S={}}
 const save=()=>{try{localStorage.setItem('hub9709',JSON.stringify(S))}catch(e){}};
@@ -168,7 +180,7 @@ const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.class
 const items=tp=>[...tp.ws.map(w=>w.c),'book'+tp.ch];
 const link=(href,label,cls='btn')=>`<a class="${cls}" href="${href}" target="_blank" rel="noopener">${label}</a><button class="btn sv" type="button" data-save="${href}" hidden>Save</button>`;
 const stBtn=k=>{const s=S[k]||0;return `<button class="st" type="button" data-k="${k}" data-s="${s}" aria-label="Progress: ${LV[s]}. Press to change."><span>${LV[s]}</span><span>${s?'+'+XP[s]+' XP':'Tap to log'}</span></button>`};
-document.getElementById('nav').innerHTML=TOPICS.map((t,i)=>(i===0||TOPICS[i-1].term!==t.term?`<a class="tn t${t.term}" href="#term${t.term}">Term ${t.term}</a>`:'')+`<a href="#${t.id}">${t.n} ${esc(t.t.split(' ').slice(0,2).join(' ').replace(/ (and|of)$/,''))}</a>`).join('')+'<a href="#review">Review list</a><a href="#offline">Offline use</a>';
+document.getElementById('nav').innerHTML=TOPICS.map((t,i)=>(i===0||TOPICS[i-1].term!==t.term?`<a class="tn t${t.term}" href="#term${t.term}">Term ${t.term}</a>`:'')+`<a href="#${t.id}">${t.n} ${esc(t.t.split(' ').slice(0,2).join(' ').replace(/ (and|of)$/,''))}</a>`).join('')+'<a href="#mocks">Mock exams</a><a href="#review">Review list</a><a href="#offline">Offline use</a>';
 const topicHTML=(tp,i)=>{
  const N=NOTES[tp.notes];
  const notes=`<div class="card feature"><span class="code">Lecture notes</span><h3>${esc(N[1])}</h3><p class="meta">${esc(tp.noteHint||N[2])}</p><div class="links">${link(N[0],'Open notes','btn pri')}</div></div>`;
@@ -180,6 +192,7 @@ ${tp.sub?`<details class="subs" open><summary>Term ${tp.term} sub-topics (${tp.s
  <div class="grid">${notes}${book}</div>
  ${tp.ws.length?`<div class="thead" style="margin:26px 0 12px"><h3>Topical worksheets</h3>${tp.ws.length>4?`<input class="filter" type="search" placeholder="Filter, e.g. pulley or F12" aria-label="Filter ${esc(tp.t)} worksheets" data-filter="${tp.id}">`:''}</div><div class="grid" id="ws-${tp.id}">${ws}</div>`:''}
  ${tp.extra?`<p class="note">${esc(tp.extra)}</p>`:''}</div></section>`};
+document.getElementById('mk').innerHTML=EXAMS.map(x=>`<div class="card${x.ms?' feature':''}"><span class="code">${x.c} · ${x.p} · 50 marks</span><h3>${esc(x.t)}</h3><p class="meta">${esc(x.d)}</p><div class="links">${link(x.qp,'Question paper','btn pri')}${x.ms?link(x.ms,'Mark scheme &amp; examiner remarks'):'<span class="btn off">No mark scheme yet</span>'}</div>${link(x.sol,x.ms?'✎ Worked solutions with marks':'✎ Worked solutions','btn ss')}${stBtn(x.k)}</div>`).join('');
 const TERMS={1:['Forces, Kinematics and Momentum','First term checklist: these are the topics to master now.'],2:["Newton's laws and Energy, work and power",'The remaining syllabus topics, covered after Term 1.']};
 document.getElementById('topics').innerHTML=`<section class="band" id="terms"><div class="wrap"><h2 class="ttl">Choose your term</h2><div class="ttabs" role="tablist">${[1,2].map(n=>`<button type="button" role="tab" class="ttab t${n}" data-term="${n}"><b>Term ${n}</b><span>${TERMS[n][0]}</span></button>`).join('')}<button type="button" role="tab" class="ttab tall" data-term="all"><b>Both terms</b><span>Show everything</span></button></div></div></section>`+[1,2].map(n=>`<div class="termblk t${n}" data-termblk="${n}"><section class="band termh" id="term${n}"><div class="wrap"><span class="tbig">TERM ${n}</span><h2>${TERMS[n][0]}</h2><p class="lede">${TERMS[n][1]}</p></div></section>${TOPICS.filter(t=>t.term===n).map(topicHTML).join('')}<section class="band termend"><div class="wrap">End of Term ${n}</div></section></div>`).join('');
 const setTerm=v=>{document.querySelectorAll('.termblk').forEach(e=>e.hidden=!(v==='all'||e.dataset.termblk===String(v)));document.querySelectorAll('.ttab').forEach(e=>e.setAttribute('aria-selected',e.dataset.term===String(v)));try{localStorage.setItem('hubTerm',v)}catch(e){}};
@@ -206,6 +219,7 @@ const draw=()=>{const Wd=fig.clientWidth,H=fig.clientHeight;if(!Wd)return;
  ${arr('forces',-s,-c,'4.1 Forces','end')}${arr('newton',0,1,'4.4 Newton','start')}${arr('kinematics',c,-s,'4.2 Kinematics','start')}${arr('momentum',-c,s,'4.3 Momentum','end',1)}`};
 const ro=new ResizeObserver(draw);ro.observe(fig);
 const refresh=()=>{let xp=0,m=0,tot=0;for(const tp of TOPICS)for(const k of items(tp)){const s=S[k]||0;xp+=XP[s];tot++;if(s===3)m++}
+ for(const x of EXAMS){const s=S[x.k]||0;xp+=XP[s];tot++;if(s===3)m++}
  for(const c in (S.q||{}))for(const v of S.q[c])xp+=v===1?5:v===2?2:0;
  document.getElementById('xp').textContent=xp;document.getElementById('done').textContent=m+'/'+tot;
  const ranks=[[0,'Novice'],[100,'Apprentice'],[400,'Practitioner'],[900,'Expert'],[1500,'Grandmaster']];document.getElementById('rank').textContent=ranks.filter(r=>xp>=r[0]).pop()[1];
